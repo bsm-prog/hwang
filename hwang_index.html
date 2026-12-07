@@ -384,6 +384,18 @@ let data;
 function loadData(){
   try{const s=localStorage.getItem(STORAGE);data=s?JSON.parse(s):JSON.parse(JSON.stringify(DEFAULT))}
   catch(e){data=JSON.parse(JSON.stringify(DEFAULT))}
+  /* merge new DEFAULT journal entries into existing localStorage data */
+  DEFAULT.journal.forEach(function(dj){
+    if(dj&&dj.id&&!data.journal.find(function(j){return j&&j.id===dj.id})){
+      data.journal.push(JSON.parse(JSON.stringify(dj)));
+    }
+  });
+  /* merge new DEFAULT activities */
+  DEFAULT.activities.forEach(function(da){
+    if(da&&da.id&&!data.activities.find(function(a){return a&&a.id===da.id})){
+      data.activities.push(JSON.parse(JSON.stringify(da)));
+    }
+  });
   if(!data.elecField) data.elecField=Array(20).fill(0);
   if(!data.elecArea) data.elecArea=Array(21).fill(0);
   /* migrate old body string → tasks array (activities) */
