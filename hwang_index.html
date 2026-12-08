@@ -773,18 +773,17 @@ function renderJournal(){
     } else {
       rows+='<div style="border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:8px;background:var(--card)">';
       rows+='<div style="font-size:13px;color:var(--sub);margin-bottom:4px;font-weight:600">'+escHtml(j.date)+'</div>';
-      if(j.title){
-        rows+='<details><summary style="cursor:pointer;font-weight:600;color:var(--text);margin-bottom:6px">'+escHtml(j.title)+'</summary>';
-        rows+='<div style="white-space:pre-wrap;line-height:1.6;margin-top:8px;padding:8px;background:var(--bg);border-radius:4px">'+escHtml(j.text)+'</div></details>';
+      var txt=j.text||'';
+      if(j.title||txt.length>100){
+        var uid='jb_'+origIdx;
+        var label=j.title?escHtml(j.title):escHtml(txt.replace(/\n/g,' ').substring(0,80))+'…';
+        rows+='<div style="cursor:pointer;display:flex;align-items:flex-start;gap:6px;'+(j.title?'font-weight:600;':'')+'color:var(--text)" onclick="toggleJ(\''+uid+'\')">';
+        rows+='<span id="'+uid+'_a" style="flex-shrink:0;font-size:11px;margin-top:3px;color:var(--accent,#3498db)">▶</span>';
+        rows+='<span>'+label+'</span>';
+        rows+='</div>';
+        rows+='<div id="'+uid+'" style="display:none;white-space:pre-wrap;line-height:1.7;margin-top:8px;padding:10px;background:var(--bg);border-radius:6px;border-left:3px solid var(--accent,#3498db)">'+escHtml(txt)+'</div>';
       } else {
-        var textLen=(j.text||'').length;
-        if(textLen>200){
-          var preview=j.text.substring(0,100);
-          rows+='<details><summary style="cursor:pointer;color:var(--text)">'+escHtml(preview)+'… <span style="color:var(--acc);font-size:12px">(접어보기)</span></summary>';
-          rows+='<div style="white-space:pre-wrap;line-height:1.6;margin-top:8px">'+escHtml(j.text)+'</div></details>';
-        } else {
-          rows+='<div style="white-space:pre-wrap;line-height:1.6">'+escHtml(j.text)+'</div>';
-        }
+        rows+='<div style="white-space:pre-wrap;line-height:1.6">'+escHtml(txt)+'</div>';
       }
       rows+='</div>';
     }
@@ -810,6 +809,7 @@ function addJournal(){
   if(t)t.value='';
 }
 function deleteJournal(idx){if(confirm('이 기록을 삭제하시겠습니까?')){data.journal.splice(idx,1);saveData();renderJournal()}}
+function toggleJ(uid){var b=document.getElementById(uid),a=document.getElementById(uid+'_a');if(!b)return;if(b.style.display==='none'){b.style.display='block';if(a)a.textContent='▼'}else{b.style.display='none';if(a)a.textContent='▶'}}
 
 function renderAll(){renderDashboard();renderActivities();renderPledges();renderJournal();renderProfile();renderMedia()}
 loadData();renderAll();pullFromGist();
