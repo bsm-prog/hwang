@@ -237,8 +237,8 @@ async function pullFromGist(){const token=getToken();if(!token){setSyncStatus('o
     if(remoteTs>localTs){delete remote._ts;data=remote;
       if(!data.elecField) data.elecField=Array(20).fill(0);
       if(!data.elecArea) data.elecArea=Array(21).fill(0);
-      /* merge new DEFAULT entries after Gist pull */
-      DEFAULT.journal.forEach(function(dj){if(dj&&dj.id&&!data.journal.find(function(j){return j&&j.id===dj.id})){data.journal.push(JSON.parse(JSON.stringify(dj)))}});
+      /* merge new DEFAULT entries + sync titles after Gist pull */
+      DEFAULT.journal.forEach(function(dj){if(!dj||!dj.id)return;var ex=data.journal.find(function(j){return j&&j.id===dj.id});if(!ex){data.journal.push(JSON.parse(JSON.stringify(dj)))}else if(dj.title&&ex.title!==dj.title){ex.title=dj.title}});
       DEFAULT.activities.forEach(function(da){if(da&&da.id&&!data.activities.find(function(a){return a&&a.id===da.id})){data.activities.push(JSON.parse(JSON.stringify(da)))}});
       data.activities.forEach(a=>{if(typeof a.body==='string'){const sep=a.body.includes('|')?'|':'\n';a.tasks=a.body.split(sep).filter(s=>s.trim()).map(t=>({text:t.trim(),status:0}));delete a.body};if(!a.tasks)a.tasks=[];if(typeof a.details==='string'){a.preps=a.details.split('|').filter(s=>s.trim()).map(t=>({text:t.trim(),status:0}));delete a.details};if(!a.preps)a.preps=[]});
       data.pledges.forEach(pl=>{if(typeof pl.body==='string'){pl.tasks=pl.body.split('|').filter(Boolean).map(t=>({text:t,status:0}));delete pl.body};if(!pl.tasks)pl.tasks=[]});
@@ -387,11 +387,12 @@ let data;
 function loadData(){
   try{const s=localStorage.getItem(STORAGE);data=s?JSON.parse(s):JSON.parse(JSON.stringify(DEFAULT))}
   catch(e){data=JSON.parse(JSON.stringify(DEFAULT))}
-  /* merge new DEFAULT journal entries into existing localStorage data */
+  /* merge new DEFAULT journal entries + sync titles */
   DEFAULT.journal.forEach(function(dj){
-    if(dj&&dj.id&&!data.journal.find(function(j){return j&&j.id===dj.id})){
-      data.journal.push(JSON.parse(JSON.stringify(dj)));
-    }
+    if(!dj||!dj.id) return;
+    var ex=data.journal.find(function(j){return j&&j.id===dj.id});
+    if(!ex){data.journal.push(JSON.parse(JSON.stringify(dj)))}
+    else if(dj.title&&ex.title!==dj.title){ex.title=dj.title}
   });
   /* merge new DEFAULT activities */
   DEFAULT.activities.forEach(function(da){
