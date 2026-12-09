@@ -755,7 +755,8 @@ function renderMedia(){
 }
 
 async function searchMedia(){
-  var btn=document.getElementById("mediaSearchBtn");
+  var btn=document.querySelector('.media-search-btn');
+  if(!btn)return;
   btn.disabled=true;btn.textContent="🔍 검색 탭 열기 중...";
   var links=document.querySelectorAll('.media-qlink');
   var opened=0;
