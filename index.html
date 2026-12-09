@@ -211,7 +211,7 @@ body.edit-mode .small-del{display:inline-block}
 </div>
 
 <script>
-const STORAGE='hwang_v5';
+const STORAGE='hwang_v6';
 const GIST_ID='e6235fb6dc87970ea962a36aae81e768';
 const JOURNAL_PANEL='panel-journal-h';
 const GIST_FILE='hwang_data.json';
@@ -242,6 +242,7 @@ async function pullFromGist(){const token=getToken();if(!token){setSyncStatus('o
       DEFAULT.activities.forEach(function(da){if(da&&da.id&&!data.activities.find(function(a){return a&&a.id===da.id})){data.activities.push(JSON.parse(JSON.stringify(da)))}});
       data.activities.forEach(a=>{if(typeof a.body==='string'){const sep=a.body.includes('|')?'|':'\n';a.tasks=a.body.split(sep).filter(s=>s.trim()).map(t=>({text:t.trim(),status:0}));delete a.body};if(!a.tasks)a.tasks=[];if(typeof a.details==='string'){a.preps=a.details.split('|').filter(s=>s.trim()).map(t=>({text:t.trim(),status:0}));delete a.details};if(!a.preps)a.preps=[]});
       data.pledges.forEach(pl=>{if(typeof pl.body==='string'){pl.tasks=pl.body.split('|').filter(Boolean).map(t=>({text:t,status:0}));delete pl.body};if(!pl.tasks)pl.tasks=[]});
+      var _vj={};DEFAULT.journal.forEach(function(d){if(d&&d.id)_vj[d.id]=1});data.journal=data.journal.filter(function(j){return j&&_vj[j.id]});
       localStorage.setItem(STORAGE,JSON.stringify(data));renderAll();setSyncStatus('synced','클라우드에서 불러옴')}
     else{setSyncStatus('synced','동기화됨');if(localTs>0&&remoteTs<localTs)debouncedPush()}
   }catch(e){setSyncStatus('error','연결 오류')}}
@@ -394,6 +395,8 @@ function loadData(){
     if(!ex){data.journal.push(JSON.parse(JSON.stringify(dj)))}
     else{if(dj.title&&ex.title!==dj.title){ex.title=dj.title}if(dj.text&&dj.text.length>200&&(!ex.text||dj.text.length>ex.text.length+100)){ex.text=dj.text}if(dj.html){ex.html=dj.html}}
   });
+  /* filter out entries deleted from DEFAULT (Gist/localStorage leftovers) */
+  var _vj={};DEFAULT.journal.forEach(function(d){if(d&&d.id)_vj[d.id]=1});data.journal=data.journal.filter(function(j){return j&&_vj[j.id]});
   /* merge new DEFAULT activities */
   DEFAULT.activities.forEach(function(da){
     if(da&&da.id&&!data.activities.find(function(a){return a&&a.id===da.id})){
