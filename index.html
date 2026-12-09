@@ -194,38 +194,22 @@ body.edit-mode .small-del{display:inline-block}
 
 <div class="tabs">
   <div class="tab active" onclick="showTab(0)">📊 대시보드</div>
-  <div class="tab" onclick="showTab(1)">📰 보도자료</div>
-  <div class="tab" onclick="showTab(2)">🏛️ 의정활동</div>
-  <div class="tab" onclick="showTab(3)">🔎 행정사무감사</div>
-  <div class="tab" onclick="showTab(4)">📝 일정기록</div>
-  <div class="tab" onclick="showTab(5)">✅ 공약이행</div>
-  <div class="tab" onclick="showTab(6)">👤 프로필</div>
+  <div class="tab" onclick="showTab(1)">🏛️ 의정활동</div>
+  <div class="tab" onclick="showTab(2)">📝 일정기록</div>
+  <div class="tab" onclick="showTab(3)">✅ 공약이행</div>
+  <div class="tab" onclick="showTab(4)">👤 프로필</div>
 </div>
 
 <div class="content">
   <div class="panel active" id="panel-0"></div>
-  <div class="panel" id="panel-5"></div>
   <div class="panel" id="panel-1"></div>
-    <div class="panel" id="panel-gamsa">
-    <div style="max-width:900px;margin:0 auto;padding:20px">
-      <h2 style="margin-bottom:20px;color:var(--primary,#2c3e50)">🔎 행정사무감사</h2>
-      <div style="margin-bottom:24px">
-        <h3 style="color:var(--accent,#3498db);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--accent,#3498db)">2026년</h3>
-        <a href="https://bsm-prog.github.io/hwang_gamsa/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:var(--accent,#3498db);color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;transition:opacity .2s" onmouseover="this.style.opacity=0.85" onmouseout="this.style.opacity=1">📋 2026년 행정사무감사 보기 ↗</a>
-      </div>
-      <div>
-        <h3 style="color:#95a5a6;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #eee">2027년</h3>
-        <p style="color:#95a5a6;font-style:italic">예정</p>
-      </div>
-    </div>
-  </div>
 <div class="panel" id="panel-journal-h"></div>
   <div class="panel" id="panel-2"></div>
   <div class="panel" id="panel-4"></div>
 </div>
 
 <script>
-const STORAGE='hwang_v6';
+const STORAGE='hwang_v7';
 const GIST_ID='e6235fb6dc87970ea962a36aae81e768';
 const JOURNAL_PANEL='panel-journal-h';
 const GIST_FILE='hwang_data.json';
@@ -262,8 +246,8 @@ async function pullFromGist(){const token=getToken();if(!token){setSyncStatus('o
   }catch(e){setSyncStatus('error','연결 오류')}}
 const statusCycle=['예정','진행중','완료'];
 const statusClass=['badge-plan','badge-prog','badge-done'];
-const catLabels={bill:'조례 제정',amend:'조례 개정',speech:'5분발언',query:'대집행부질의',audit:'행정사무감사',budget:'예산심의',research:'정보수집·제도개선',etc:'기타'};
-const CAT_OPTIONS=['bill','amend','speech','query','audit','budget','research','etc'];
+const catLabels={bill:'조례 제·개정',speech:'5분발언',query:'대집행부질의',proposal:'건의안',audit:'행정사무감사',budget:'예산·결산',research:'자료분석조사',etc:'기타'};
+const CAT_OPTIONS=['bill','speech','query','proposal','audit','budget','research','etc'];
 let editMode=false;
 let pledgeView='field';
 
@@ -310,8 +294,8 @@ activities:[
   {id:'a9',year:1,cat:'query',title:'인터뷰·방송 출연',date:'2026.9~12월',status:2,body:'2026.9.14. 뉴시스. 서면인터뷰 — 어르신 스포츠 조례·다문화 배경|2026.10.8. 뉴시스. 의원실 인터뷰 — 행감 준비·소신·어르신체육|2026.10.21. 더퍼블릭. 취임100일 인터뷰 — 성과·현장목소리·핵심과제|2026.10.27. 딜라이브. 경기NOW — 시의원→도의원·위탁동의안 오류|2026.11월. OBS. 경기의정예썰 152회 — 조명자 의원과 대담|2026.11.19. SK브로드밴드. 의정토크쇼|2026.11.19. SK브로드밴드. 이야기하기 좋은날|2026.12.23. 시선공감'},
   {id:'a10',year:1,cat:'query',title:'수상 및 정책공모',date:'2026.10~11월',status:2,body:'서울평화문화대상 수상|매니페스토 약속대상 수상|민주당 우수정책 공모 참여 (다문화관련) — 주제선정·보고서작성·제출 완료'},
   /* ── 1차년도 진행중 (2027년 계속) ── */
-  {id:'a16',year:1,cat:'budget',title:'안산 원곡동성당 관련 예산 연계 사업',date:'2026.12~계속',status:1,body:'사업내용 알아보기 완료|2027 공모사업 사전안내 확인 중',details:'2027년 경기도 공모사업 연계 추진 예정'},
-  {id:'a17',year:1,cat:'budget',title:'안산시 다문화축제 예산확보 준비',date:'2026.11~계속',status:1,body:'추진계획서 확보 완료|도비 지원 확대 방안 검토 중'},
+  {id:'a16',year:2,cat:'budget',title:'안산 원곡동성당 관련 예산 연계 사업',date:'2026.12~계속',status:1,body:'사업내용 알아보기 완료|2027 공모사업 사전안내 확인 중',details:'2027년 경기도 공모사업 연계 추진 예정'},
+  {id:'a17',year:2,cat:'budget',title:'안산시 다문화축제 예산확보 준비',date:'2026.11~계속',status:1,body:'추진계획서 확보 완료|도비 지원 확대 방안 검토 중'},
   /* ── 2차년도 계획 (2027.7~) ── */
   {id:'a11',year:2,cat:'bill',title:'다문화 관광자원 육성 및 지원 조례',date:'2027년 중',status:0,body:'다문화 특화 관광자원 발굴·육성|관광특구 지정 근거 마련|다국어 관광 안내 인프라|경기관광공사·시군 협력체계',details:'안산 다문화마을특구 현황조사|타 시도 비교법제|주민·단체 간담회'},
   {id:'a12',year:2,cat:'bill',title:'해양관광 진흥 및 지원 조례',date:'2027년 하반기',status:0,body:'대부도·시화호 해양관광 체계적 개발|해양레저·생태관광 프로그램|갯길 활성화|해양관광 인력양성'},
@@ -472,8 +456,9 @@ function makeEditable(text,onSave){const el=document.createElement('span');el.te
 function deleteItem(arr,idx){if(confirm('이 항목을 삭제하시겠습니까?')){arr.splice(idx,1);saveData();renderAll()}}
 
 /* ===== ADD ===== */
-function addActivity(year){data.activities.push({id:genId(),year,cat:'etc',title:'새 항목',date:'시기 입력',status:0,body:'내용 입력'});saveData();renderAll();showTab(2)}
-function addPledge(){data.pledges.push({id:genId(),title:'새 공약',status:0,link:'연계 사업 입력',tasks:[{text:'할 일 입력',status:0}]});saveData();renderAll();showTab(5)}
+function addActivity(year){data.activities.push({id:genId(),year,cat:'etc',title:'새 항목',date:'시기 입력',status:0,body:'내용 입력'});saveData();renderAll();showTab(1)}
+function moveActYear(gIdx,newYear){data.activities[gIdx].year=newYear;saveData();renderActivities()}
+function addPledge(){data.pledges.push({id:genId(),title:'새 공약',status:0,link:'연계 사업 입력',tasks:[{text:'할 일 입력',status:0}]});saveData();renderAll();showTab(3)}
 function cyclePledgeTask(pi,ti){data.pledges[pi].tasks[ti].status=(data.pledges[pi].tasks[ti].status+1)%3;saveData();renderAll()}
 function addPledgeTask(pi){data.pledges[pi].tasks.push({text:'새 할일',status:0});saveData();renderPledges()}
 function deletePledgeTask(pi,ti){if(confirm('이 할일을 삭제하시겠습니까?')){data.pledges[pi].tasks.splice(ti,1);saveData();renderPledges()}}
@@ -523,17 +508,33 @@ function renderDashboard(){
   const es=elecStats();
   const epct=es.tt?Math.round(es.td/es.tt*100):0;
 
-  const sorted=sortByDate(data.activities.filter(a=>a.status<2));
-  const upcoming=sorted.slice(0,1);
+  /* Date-based filter: future + last 1 month only */
+  const now=new Date();
+  const oneMonthAgo=new Date(now);oneMonthAgo.setMonth(oneMonthAgo.getMonth()-1);
+  const filtered=data.activities.filter(a=>{
+    const d=parseDateOrder(a.date);
+    if(d===99999999)return a.status<2;
+    const dStr=String(d);
+    const yr=parseInt(dStr.substring(0,4));
+    const mo=parseInt(dStr.substring(4,6));
+    const dy=parseInt(dStr.substring(6,8))||1;
+    const aDate=new Date(yr,mo-1,dy);
+    return aDate>=oneMonthAgo;
+  });
+  const sorted=sortByDate(filtered);
+  const upcoming=sorted.filter(a=>a.status<2).slice(0,1);
   const nextText=upcoming.length?'<strong>'+escHtml(upcoming[0].date)+'</strong> — '+escHtml(upcoming[0].title):'모든 활동 완료!';
 
-  p.innerHTML=`
+  /* 보도자료 (Media) section at top */
+  let mediaHtml='<div class="card" style="margin-bottom:16px;padding:16px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><div class="card-title" style="margin:0">📰 보도자료</div><button class="media-search-btn" style="width:auto;padding:8px 16px;font-size:13px" onclick="searchMedia()">🔍 보도현황 검색</button></div><div class="media-quick-links"><a class="media-qlink" href="https://www.ggc.go.kr/site/lwmkr/blog/12037/12" target="_blank">🏛️ 의회 보도자료</a><a class="media-qlink" href="https://search.naver.com/search.naver?where=news&query=%ED%99%A9%EC%9D%80%ED%99%94+%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%9D%98%EC%9B%90&sort=1" target="_blank">네이버 뉴스</a><a class="media-qlink" href="https://www.google.com/search?q=%ED%99%A9%EC%9D%80%ED%99%94+%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%9D%98%EC%9B%90&tbm=nws&tbs=sbd:1" target="_blank">구글 뉴스</a><a class="media-qlink" href="https://search.daum.net/search?w=news&q=%ED%99%A9%EC%9D%80%ED%99%94+%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%9D%98%EC%9B%90&sort=recency" target="_blank">다음 뉴스</a><a class="media-qlink" href="https://www.youtube.com/results?search_query=%ED%99%A9%EC%9D%80%ED%99%94+%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%9D%98%EC%9B%90&sp=CAI%253D" target="_blank">🎬 유튜브</a><a class="media-qlink" href="https://www.facebook.com/hwang.eunhwa.2025" target="_blank">💬 페이스북</a></div><div id="mediaResults" style="margin-top:8px"></div></div>';
+
+  p.innerHTML=mediaHtml+`
     <div class="next-alert"><span style="font-size:20px">🔔</span><div class="text">다음 예정: ${nextText}</div></div>
     <div class="metric-row">
-      <div class="metric"><div class="metric-label">조례 제정</div><div class="metric-val">${bills.d} <span>/ ${bills.t}</span></div></div>
-      <div class="metric"><div class="metric-label">조례 개정</div><div class="metric-val">${amends.d} <span>/ ${amends.t}</span></div></div>
+      <div class="metric"><div class="metric-label">조례 제·개정</div><div class="metric-val">${bills.d} <span>/ ${bills.t}</span></div></div>
       <div class="metric"><div class="metric-label">5분발언</div><div class="metric-val">${speeches.d} <span>/ ${speeches.t}</span></div></div>
       <div class="metric"><div class="metric-label">대집행부질의</div><div class="metric-val">${queries.d} <span>/ ${queries.t}</span></div></div>
+      <div class="metric"><div class="metric-label">행정사무감사</div><div class="metric-val">${count(data.activities,i=>i.cat==='audit').d} <span>/ ${count(data.activities,i=>i.cat==='audit').t}</span></div></div>
     </div>
     <div class="card"><div class="card-title">📈 전체 의정활동 진행률</div><div class="card-body"><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div><div class="prog-text">전체 ${actStats.t}개 항목 중 ${actStats.d}개 완료 (${pct}%)</div></div></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
@@ -541,7 +542,8 @@ function renderDashboard(){
       <div class="card"><div class="card-title">⭐ 핵심공약 이행률</div><div class="card-body"><div class="prog-bar"><div class="prog-fill" style="width:${kpct}%;background:var(--green)"></div></div><div class="prog-text">${keyPledges.t}개 핵심공약 중 ${keyPledges.d}개 완료 (${kpct}%)</div></div></div>
     </div>
     <div class="section-title">📌 주요 예정 활동</div>
-    ${sorted.slice(0,8).map(a=>`<div class="card" style="padding:12px 20px"><div style="display:flex;align-items:center;justify-content:space-between"><div><span style="font-size:12px;color:var(--sec);font-weight:600">${escHtml(a.date)}</span> <span style="font-size:13px;color:#444;margin-left:8px">${escHtml(a.title)}</span></div><span class="badge ${statusClass[a.status]}" style="cursor:default;font-size:10px">${statusCycle[a.status]}</span></div></div>`).join('')}
+    ${sorted.slice(0,5).map((a,i)=>{const gIdx=data.activities.indexOf(a);return `<div class="card" style="padding:12px 20px"><div style="display:flex;align-items:center;justify-content:space-between"><div><span style="font-size:12px;color:var(--sec);font-weight:600">${escHtml(a.date)}</span> <span style="font-size:13px;color:#444;margin-left:8px">${escHtml(a.title)}</span></div><span class="badge ${statusClass[a.status]}" onclick="cycleStatus(data.activities,${gIdx})" style="font-size:10px">${statusCycle[a.status]}</span></div></div>`}).join('')}
+    ${sorted.length>5?`<div id="dashMoreWrap" style="display:none">${sorted.slice(5).map((a,i)=>{const gIdx=data.activities.indexOf(a);return `<div class="card" style="padding:12px 20px"><div style="display:flex;align-items:center;justify-content:space-between"><div><span style="font-size:12px;color:var(--sec);font-weight:600">${escHtml(a.date)}</span> <span style="font-size:13px;color:#444;margin-left:8px">${escHtml(a.title)}</span></div><span class="badge ${statusClass[a.status]}" onclick="cycleStatus(data.activities,${gIdx})" style="font-size:10px">${statusCycle[a.status]}</span></div></div>`}).join('')}</div><button onclick="var w=document.getElementById('dashMoreWrap');if(w.style.display==='none'){w.style.display='block';this.textContent='▲ 접기'}else{w.style.display='none';this.textContent='▼ 더보기 ('+(${sorted.length}-5)+'건)'}" style="width:100%;padding:8px;background:var(--lbg2,#f8f9fa);border:1px solid var(--bd,#eee);border-radius:8px;cursor:pointer;font-size:13px;color:var(--sec);margin-top:4px">▼ 더보기 (${sorted.length-5}건)</button>`:''}
   `;
 }
 
@@ -559,10 +561,12 @@ function renderActivities(){
   let html='';
   if(!data.catCustom) data.catCustom={};
   const getCatLabel=c=>data.catCustom[c]||catLabels[c]||c;
+  /* 행정사무감사 사이트 링크 */
+  html+='<div style="margin-bottom:20px;padding:16px;background:var(--lbg2,#f8f9fa);border:1px solid var(--bd,#eee);border-radius:10px"><div style="font-weight:600;color:var(--pri,#2c3e50);margin-bottom:10px">🔎 행정사무감사</div><div style="display:flex;gap:12px;flex-wrap:wrap"><a href="https://bsm-prog.github.io/hwang_gamsa/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:var(--sec,#3498db);color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-size:13px">📋 2026년 행감 ↗</a><span style="display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:#eee;color:#999;border-radius:8px;font-size:13px;font-style:italic">2027년 — 예정</span></div></div>';
   [2,1].forEach(yr=>{
     const yrIcon=yr===2?'\u{1F4D9}':'\u{1F4D8}';
-    const yrRange=yr===1?'2026.7 ~ 2027.6':'2027.7 ~ 2028.6';
-    html+=`<div class="section-title">${yrIcon} ${yr}차년도 (${yrRange})</div>`;
+    const yrLabel=yr===1?'2026년 7월~12월':'2027년 1월~12월';
+    html+=`<div class="section-title">${yrIcon} ${yrLabel}</div>`;
     const items=data.activities.filter(a=>a.year===yr);
     const cats=[...new Set(items.map(a=>a.cat))];
     cats.forEach(cat=>{
@@ -587,6 +591,9 @@ function renderActivities(){
         const gIdx=data.activities.indexOf(a);
         const catSelectHtml=editMode?`<select onchange="changeActCat(${gIdx},this.value)" style="font-size:11px;padding:2px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);margin-left:6px">
           ${CAT_OPTIONS.map(c=>`<option value="${c}" ${c===a.cat?'selected':''}>${catLabels[c]}</option>`).join('')}
+        </select><select onchange="moveActYear(${gIdx},Number(this.value))" style="font-size:11px;padding:2px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);margin-left:4px">
+          <option value="1" ${a.year===1?'selected':''}>2026년 7월~12월</option>
+          <option value="2" ${a.year===2?'selected':''}>2027년 1월~12월</option>
         </select>`:'';
         const tasksHtml=(a.tasks||[]).map((t,ti)=>{
           const st=t.status;const stIcon=st===2?'\u2713':st===1?'\u25CF':'';
@@ -719,19 +726,11 @@ function renderProfile(){
       <tr><th>선거구</th><td>안산시 제7선거구 (신길,원곡,선부1.2동,백운동)</td></tr>
       <tr><th>당선횟수</th><td>초선 (경기도의회) / 전) 안산시의원</td></tr>
       <tr><th>상임위원회</th><td>문화체육관광위원회</td></tr>
-      <tr><th>대표성</th><td>이주여성 최초 안산시, 경기도의회 당선 의원</td></tr>
     </table>
     <div class="sub-title">학력</div>
     <ul class="bl"><li>안산대학교 사회복지학과 졸업</li><li>한양대학교 다문화교육학 석사</li></ul>
     <div class="sub-title">주요 경력</div>
-    <ul class="bl"><li>(전) 안산시의회 의원(제9대)</li><li>(전) 안산시의회 예산결산특별위원회 위원장</li><li>(전) 경기도 다문화가족지원 정책위원</li><li>(전) 안산시 외국인주민 및 다문화가족 지원 조례 제정 주도</li><li>(현) 안산 다문화마을특구 활성화 실무경험 보유</li></ul>
-    <div class="section-title">🔗 문체국 주요사업 연계 분석</div>
-    <div class="card"><div class="card-title">1. 경기 로컬관광 지원 (관광산업과, 21억)</div><div class="card-body"><strong>현황:</strong> 시군 주도 로컬관광 콘텐츠 공모 6건, 민·관 네트워크 41개소<br><strong>연계점:</strong> 안산 대부도·시화호 로컬관광 콘텐츠, 다문화 음식·문화 체험형 관광상품<br><strong>개선:</strong> 다문화 특화 로컬관광 유형 신설</div></div>
-    <div class="card"><div class="card-title">2. 대표 지역축제 지원</div><div class="card-body"><strong>현황:</strong> 문화관광축제 2개, 경기대표관광축제 9개 지원<br><strong>연계점:</strong> 안산 국제거리극축제, 다문화축제 → 경기대표관광축제 승격</div></div>
-    <div class="card"><div class="card-title">3. 웰니스·워케이션 관광 (6억)</div><div class="card-body"><strong>현황:</strong> 웰니스 관광지 20개소, 워케이션 11개소<br><strong>연계점:</strong> 대부도·시화호 해양 치유관광 → 웰니스 인증, 시화 권역 워케이션 확대</div></div>
-    <div class="card"><div class="card-title">4. 무장애 관광지 (11억)</div><div class="card-body"><strong>현황:</strong> 7개 시군 7개소, 안산 미포함<br><strong>연계점:</strong> 대부도 관광지 무장애 환경 개선 유치</div></div>
-    <div class="card"><div class="card-title">5. 문화공간 재생사업 (45.9억)</div><div class="card-body"><strong>현황:</strong> 유휴공간 문화재생 3개소, 안산 명화극장 선정<br><strong>연계점:</strong> 다문화마을 유휴공간을 문화예술 체험공간으로 재생</div></div>
-    <div class="card"><div class="card-title">6. 통합문화이용권·기회소득 (778억)</div><div class="card-body"><strong>현황:</strong> 문화누리카드 513,404명<br><strong>연계점:</strong> 다문화가정·이주여성 문화 접근성, 다국어 안내 필요</div></div>
+    <ul class="bl"><li>(전) 안산시의회 의원(제9대)</li><li>(전) 안산시의회 예산결산특별위원회 위원장</li><li>(전) 경기도 다문화가족지원 정책위원</li><li>(전) 안산시 외국인주민 및 다문화가족 지원 조례 제정 주도</li><li>(현) 안산 다문화마을특구 활성화 실무경험 보유</li><li>안산시의회 조례 5건 통과 (가족돌봄 청소년 및 청년 지원 조례안, 안산시 상호문화도시 조성에 관한 조례안 등)</li><li>경기도시군의회의장협의회 의정대상 수상</li><li>의원연구단체 '너와 나의 연결고리' 운영</li></ul>
   `;
 }
 
@@ -830,7 +829,7 @@ function addJournal(){
 function deleteJournal(idx){if(confirm('이 기록을 삭제하시겠습니까?')){data.journal.splice(idx,1);saveData();renderJournal()}}
 function toggleJ(uid){var b=document.getElementById(uid),a=document.getElementById(uid+'_a');if(!b)return;if(b.style.display==='none'){b.style.display='block';if(a)a.textContent='▼'}else{b.style.display='none';if(a)a.textContent='▶'}}
 
-function renderAll(){renderDashboard();renderActivities();renderPledges();renderJournal();renderProfile();renderMedia()}
+function renderAll(){renderDashboard();renderActivities();renderPledges();renderJournal();renderProfile()}
 loadData();renderAll();pullFromGist();
 </script>
 </body>
