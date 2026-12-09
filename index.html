@@ -246,8 +246,8 @@ async function pullFromGist(){const token=getToken();if(!token){setSyncStatus('o
   }catch(e){setSyncStatus('error','연결 오류')}}
 const statusCycle=['예정','진행중','완료'];
 const statusClass=['badge-plan','badge-prog','badge-done'];
-const catLabels={bill:'조례 제·개정',speech:'5분발언',query:'대집행부질의',proposal:'건의안',audit:'행정사무감사',budget:'예산·결산',research:'자료분석조사',etc:'기타'};
-const CAT_OPTIONS=['bill','speech','query','proposal','audit','budget','research','etc'];
+const catLabels={bill:'조례 제·개정',speech:'5분발언',query:'대집행부질의',proposal:'건의안',audit:'행정사무감사',budget:'예산·결산',research:'자료분석조사',meeting:'간담회',study:'연구단체',forum:'토론회',etc:'기타'};
+const CAT_OPTIONS=['bill','speech','query','proposal','audit','budget','research','meeting','study','forum','etc'];
 let editMode=false;
 let pledgeView='field';
 
