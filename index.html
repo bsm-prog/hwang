@@ -232,7 +232,7 @@ async function pullFromGist(){const token=getToken();if(!token){setSyncStatus('o
     const g=await r.json();const f=g.files[GIST_FILE];
     if(!f||f.content==='{"_ts":0}'){setSyncStatus('synced','동기화됨');if(data)debouncedPush();return}
     const remote=JSON.parse(f.content);const localTs=data._ts||0;const remoteTs=remote._ts||0;
-    if(remoteTs>localTs){delete remote._ts;data=remote;
+    if(remoteTs>localTs){delete remote._ts;data=remote;if(data.activities)data.activities.forEach(a=>{if(a.cat==='amend')a.cat='bill'});
       if(!data.elecField) data.elecField=Array(20).fill(0);
       if(!data.elecArea) data.elecArea=Array(21).fill(0);
       /* merge new DEFAULT entries + sync titles after Gist pull */
@@ -386,6 +386,8 @@ let data;
 function loadData(){
   try{const s=localStorage.getItem(STORAGE);data=s?JSON.parse(s):JSON.parse(JSON.stringify(DEFAULT))}
   catch(e){data=JSON.parse(JSON.stringify(DEFAULT))}
+  /* migrate amend→bill */
+  if(data.activities)data.activities.forEach(a=>{if(a.cat==="amend")a.cat="bill"});
   /* merge new DEFAULT journal entries + sync titles */
   DEFAULT.journal.forEach(function(dj){
     if(!dj||!dj.id) return;
